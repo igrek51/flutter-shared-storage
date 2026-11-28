@@ -1,25 +1,11 @@
 group 'io.alexrintt.sharedstorage'
 version '1.0-SNAPSHOT'
 
-buildscript {
-    ext.kotlin_version = '1.8.22'
-    ext.gradle_version = '7.4.2'
-    repositories {
-        google()
-        jcenter()
-        maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
-    }
-
-    dependencies {
-        classpath "com.android.tools.build:gradle:$gradle_version"
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
-
 rootProject.allprojects {
     repositories {
         google()
-        jcenter()
+        mavenCentral()
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
     }
 }
 
@@ -28,10 +14,10 @@ apply plugin: 'kotlin-android'
 
 android {
     namespace "io.alexrintt.sharedstorage"
-    compileSdkVersion 34
+    compileSdk 36
 
     defaultConfig {
-        minSdkVersion 19
+        minSdk 24
     }
 
     compileOptions {
@@ -39,17 +25,18 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-    
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation "androidx.documentfile:documentfile:1.0.1"
 
     /**
